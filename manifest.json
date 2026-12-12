@@ -1,0 +1,10 @@
+{
+  "id": "homelab",
+  "name": "Homelab",
+  "version": "0.1.0",
+  "minAppVersion": "1.11.4",
+  "description": "Connects this vault to a private Homelab through its CouchDB: brings in notes that Homelab services leave in an inbox.",
+  "author": "Baaarbz",
+  "authorUrl": "https://github.com/Baaarbz",
+  "isDesktopOnly": false
+}

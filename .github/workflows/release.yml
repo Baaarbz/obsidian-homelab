@@ -1,0 +1,34 @@
+name: Release
+
+# The maintainer pushes a tag equal to manifest.json's version (no "v"),
+# for example 0.1.0. BRAT installs from the release this creates.
+on:
+  push:
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Tag matches manifest
+        env:
+          TAG: ${{ github.ref_name }}
+        run: test "$(node -p 'require("./manifest.json").version')" = "$TAG"
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" main.js manifest.json --title "$TAG" --generate-notes --verify-tag
