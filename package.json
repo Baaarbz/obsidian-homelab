@@ -1,0 +1,22 @@
+{
+  "name": "obsidian-homelab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Obsidian plugin that connects a vault to a private Homelab through its CouchDB",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit && node esbuild.config.mjs production",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
+    "obsidian": "1.16.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
